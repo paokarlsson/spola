@@ -21,8 +21,6 @@ tag="v$version"
 [[ "$(git branch --show-current)" == "main" ]] || { echo "Release from main (now on $(git branch --show-current))." >&2; exit 1; }
 [[ -z "$(git status --porcelain)" ]] || { echo "The working tree is not clean; commit or stash first." >&2; exit 1; }
 ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null || { echo "Tag $tag already exists." >&2; exit 1; }
-# The build wipes framework/out/; doing that under a running loop gives its builder a false red.
-! pgrep -f scripts/gauntlet.sh >/dev/null || { echo "The gauntlet loop is running; stop it first (scripts/gauntlet.sh stop)." >&2; exit 1; }
 
 # VERSION lives in Build.java: guardrails allows only .java and .md files in framework/.
 sed -i -E 's/^(static final String VERSION = ")[^"]*(";)$/\1'"$version"'\2/' framework/Build.java

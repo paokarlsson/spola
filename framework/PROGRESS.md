@@ -910,7 +910,7 @@
 
 ### Uppdrag 15a: säkerhetsgranskning del 1, sessioner och inloggning (`spola.web`, `spola.security.web`)
 - **Första delen av rättningarna efter säkerhetsgranskningen 2026-10-18**
-  (`gauntlet/granskningar/2026-10-18-sakerhet.md`). Fynden G1–G5 är rättade: G1 (MEDIUM, ett konto
+  (`docs/granskningar/2026-10-18-sakerhet.md`). Fynden G1–G5 är rättade: G1 (MEDIUM, ett konto
   kunde fylla `maxSessions` och ge alla andras inloggningar 503), G2 (en inloggning som en annan
   användare ärvde den förras attribut), G3 (`public`/`s-maxage` från handlern på ett svar med
   sessions- eller CSRF-cookien), G4 (inget `Cache-Control` på inloggade svar) och G5 (städningen
@@ -984,7 +984,7 @@
 
 ### Uppdrag 15b: säkerhetsgranskning del 2, proxy, cookies och dokumentation (`spola.web`, `spola.security.web`)
 - **Andra delen av rättningarna efter säkerhetsgranskningen 2026-10-18**
-  (`gauntlet/granskningar/2026-10-18-sakerhet.md`). Fynden P1–P5 är rättade: P1 (en avsändare som
+  (`docs/granskningar/2026-10-18-sakerhet.md`). Fynden P1–P5 är rättade: P1 (en avsändare som
   `ForwardedHeaders` inte litar på tog tyst bort `Secure` från sessions- och CSRF-cookien), P2
   (Docker-exemplen lyssnade på loopback), P3 (ingen tydlig produktionsinställning mot cookie
   tossing), P4 (påståendet om id:n i minnet) och P5 (privata klientadresser som behörighet). 15c
@@ -1039,7 +1039,7 @@
 
 ### Uppdrag 15c: säkerhetsgranskning del 3, lösenord och autentisering (`spola.security`)
 - **Tredje delen av rättningarna efter säkerhetsgranskningen 2026-10-18**
-  (`gauntlet/granskningar/2026-10-18-sakerhet.md`, fynden F1–F4 där, L1–L4 i uppdraget). Alla fyra
+  (`docs/granskningar/2026-10-18-sakerhet.md`, fynden F1–F4 där, L1–L4 i uppdraget). Alla fyra
   är rättade eller dokumenterade: L1 (en uppgradering kunde skriva tillbaka det gamla lösenordet
   efter ett lösenordsbyte), L2 (en trasig lagrad hash gav 500 och avslöjade att kontot fanns), L3
   (tidsskillnaden mellan algoritmer var odokumenterad) och L4 (PBKDF2 med över 32 byte hash kostade
@@ -1117,7 +1117,7 @@
 
 ### Uppdrag 15d: säkerhetsgranskning del 4, hemligheter och sökvägar i `spola.client`
 - **Fjärde och sista delen av rättningarna efter säkerhetsgranskningen 2026-10-18**
-  (`gauntlet/granskningar/2026-10-18-sakerhet.md`, fynden SEC-1–SEC-4 och BRK-2 där, K1–K5 i
+  (`docs/granskningar/2026-10-18-sakerhet.md`, fynden SEC-1–SEC-4 och BRK-2 där, K1–K5 i
   uppdraget). Alla fem är rättade: K1 (MEDIUM, nyckeln efter `Bearer` läckte när servern nämnde den
   ensam), K2 (README:s loggexempel loggade det råa utdraget), K3 (JDK:ns egen loggning var
   odokumenterad), K4 (`.` och `..` i en sökväg nådde andra resurser) och K5 (texten om orsaken från
@@ -1180,7 +1180,7 @@
   skriver över `toString()` själv. `Lazy`, `Log`, `Logging` och `LoggingSettings` är
   oförändrade.
 - `MONSTER.md` säger nu att det som Java 25 redan ger med rimlig ergonomi inte byggs.
-  Bakgrund: `docs/overflodigt-i-spola.md`, plan: `docs/plan-rensning.md`.
+  Bakgrund: `docs/overflodigt-i-spola.md`.
 
 ### Versioner och releaser (gjort för hand, utanför loopen)
 - `VERSION` i `Build.java` (nu `0.1.0`) sätts som modulversion i varje jar
@@ -1190,8 +1190,7 @@
   kontrollerar att varje jar bär versionen.
 - `scripts/release.sh` taggar `v<version>` på `main`, och `.github/workflows/release.yml`
   publicerar releasen när taggen pushas.
-- Spola växer från och med nu efter behov: planeraren tar handskrivna uppdrag och behov i
-  `uppdrag/behov/` och står still (`IDLE`) när inget väntar. Se `MONSTER.md`.
+- Spola växer från och med nu efter behov. Se `MONSTER.md`.
 
 ## Återstår
 - Behovet "Inloggning med sessioner och CSRF-skydd för ett JSON-API"
@@ -1199,8 +1198,8 @@
   lösenordshasher" (psykologen) i uppdrag 12 och behovet "Rätt schema och klientadress bakom en
   omvänd proxy" (psykologen) i 13a–13b och behovet "HTTP-klient för JSON-API:er" (psykologen) i
   uppdrag 14; appen byter sin Spring-konfiguration och sina klienter efter nästa release.
-  Rättningarna efter säkerhetsgranskningen 2026-10-18 (15a–15d) är klara. Idéerna i `uppdrag/PLAN.md` (JWT, PostgreSQL, pool och
-  transaktioner, query-DSL, migreringar, schemaläggning, observability, starter) byggs när ett
+  Rättningarna efter säkerhetsgranskningen 2026-10-18 (15a–15d) är klara. Idéer som JWT, PostgreSQL, pool och
+  transaktioner, query-DSL, migreringar, schemaläggning, observability, starter byggs när ett
   behov kommer.
 - **Kvar från friktionsrapporten i 05c** (`modules/demo/README.md`, avsnitt "Friktion"):
   - **Konfiguration:** konfigurationsfilens plats är själv konfiguration och kräver en första

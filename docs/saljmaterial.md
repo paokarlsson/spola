@@ -118,7 +118,7 @@ Spola är ett experiment, inte ett ramverk att bygga en verksamhet på. Det kan 
 | --- | --- |
 | Den som vill se hur långt JDK:n räcker | Ett webb-API med HTTPS, JSON, validering, sessioner och CSRF-skydd utan ett enda bibliotek utanför JDK 25. |
 | Den som vill förstå ett ramverk inifrån | Ingen dold magi. "Go to definition" leder hela vägen, och felmeddelanden pekar på rätt rad. |
-| Den som är nyfiken på AI-agenter som skriver kod | Varje uppdrag, kritik och utslag finns i `gauntlet/runs/`, och inget committas utan grönt bygge. |
+| Den som är nyfiken på AI-agenter som skriver kod | Ett helt ramverk skrivet och granskat av agenter, där inget committades utan grönt bygge. |
 | Drift och plattform | Moduler utan beroenden kan packas med `jlink` till en egen liten Java-runtime. Ingen scanning eller reflektion vid uppstart. |
 | Den som vill se modern Java | Records, sealed interfaces, virtuella trådar och scoped values används fullt ut, inte som tillägg till ett äldre ramverk. |
 
@@ -126,7 +126,7 @@ Priset är lite mer kod på de ställen där Spring gissar, till exempel i koppl
 
 ## Ärligt läge och hur det växer
 
-Spola är version 0.x och inte redo för produktion än. Ramverket byggs efter behov: när ett projekt som använder Spola behöver något som Spring eller Lombok har, beställs det med koden projektet vill kunna skriva, och loopen bygger det.
+Spola är version 0.x och inte redo för produktion än. Ramverket byggs efter behov: när ett projekt som använder Spola behöver något som Spring eller Lombok har, byggs det i Spola utifrån koden projektet vill kunna skriva.
 
 | Område | Läge |
 | --- | --- |
