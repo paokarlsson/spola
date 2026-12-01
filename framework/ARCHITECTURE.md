@@ -3570,7 +3570,7 @@ sin text, och kopior utan text av resten).
 ## Säkerhetsgranskning del 1: sessioner och inloggning (`spola.web`, `spola.security.web`)
 
 Uppdrag 15a, första delen av rättningarna efter säkerhetsgranskningen 2026-10-18
-(`gauntlet/granskningar/2026-10-18-sakerhet.md`, fynden G1–G5). Granskningen gjordes av
+(`docs/granskningar/2026-10-18-sakerhet.md`, fynden G1–G5). Granskningen gjordes av
 AI-granskare och ersätter inte en mänsklig granskning; koden är säkerhetskritisk och bör
 fortfarande granskas av en människa. Fynden G1–G5 är rättade: ett konto kan inte längre fylla
 `maxSessions` och stänga ute andra (G1), en inloggning som byter användare börjar i en tom session
@@ -3776,7 +3776,7 @@ räknare `uses` för ordningen mellan användningar och flaggan `sweeping`; i `S
 ## Säkerhetsgranskning del 2: proxy, cookies och dokumentation (`spola.web`, `spola.security.web`)
 
 Uppdrag 15b, andra delen av rättningarna efter säkerhetsgranskningen 2026-10-18
-(`gauntlet/granskningar/2026-10-18-sakerhet.md`, fynden P1–P5). Granskningen gjordes av
+(`docs/granskningar/2026-10-18-sakerhet.md`, fynden P1–P5). Granskningen gjordes av
 AI-granskare och ersätter inte en mänsklig granskning. Fynden P1–P5 är rättade: en avsändare som
 `ForwardedHeaders` inte litar på och som skickar proxyhuvudena syns nu i loggen (P1), README ger en
 produktionsinställning där `Secure` inte beror på att proxyns adress stämmer och där en underdomän
@@ -3929,7 +3929,7 @@ borttaget), `Sessions` (id:t i minnet, `secure(true)` i produktion), `SessionOpt
 ## Säkerhetsgranskning del 3: lösenord och autentisering (`spola.security`)
 
 Uppdrag 15c, tredje delen av rättningarna efter säkerhetsgranskningen 2026-10-18
-(`gauntlet/granskningar/2026-10-18-sakerhet.md`, fynden F1–F4 där, L1–L4 i uppdraget). Granskningen
+(`docs/granskningar/2026-10-18-sakerhet.md`, fynden F1–F4 där, L1–L4 i uppdraget). Granskningen
 gjordes av AI-granskare och ersätter inte en mänsklig granskning. Alla fyra är rättade eller
 dokumenterade: uppgraderingen är en compare-and-set på den verifierade hashen (L1), en trasig lagrad
 hash ger `BAD_CREDENTIALS` i stället för 500 (L2), förbehållet om tid mellan algoritmer står i
@@ -4059,7 +4059,7 @@ det och testerna i `spola.security` inte når `spola.security.web`.
 ## Säkerhetsgranskning del 4: hemligheter och sökvägar i `spola.client`
 
 Uppdrag 15d, fjärde och sista delen av rättningarna efter säkerhetsgranskningen 2026-10-18
-(`gauntlet/granskningar/2026-10-18-sakerhet.md`, fynden SEC-1–SEC-4 och BRK-2 där, K1–K5 i
+(`docs/granskningar/2026-10-18-sakerhet.md`, fynden SEC-1–SEC-4 och BRK-2 där, K1–K5 i
 uppdraget). Granskningen gjordes av AI-granskare och ersätter inte en mänsklig granskning. Alla fem är
 rättade: nyckeln i `Authorization` döljs också för sig (K1), `safeExcerpt()` är utdraget att logga
 och exemplen använder det (K2), Javadoc och README varnar för JDK:ns loggning (K3), punktsegment i

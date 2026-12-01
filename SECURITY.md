@@ -6,7 +6,7 @@ för rättningar och inga garantier (se [`LICENSE`](LICENSE)). Säkerhetsmoduler
 att skydda något på riktigt.
 
 En säkerhetsgranskning gjord av AI-agenter finns i
-[`gauntlet/granskningar/`](gauntlet/granskningar/), och kända begränsningar står i
+[`docs/granskningar/`](docs/granskningar/), och kända begränsningar står i
 [`framework/PROGRESS.md`](framework/PROGRESS.md).
 
 ## Rapportera en sårbarhet

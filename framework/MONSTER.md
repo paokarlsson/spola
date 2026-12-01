@@ -11,10 +11,9 @@ Spola byggs **efter behov**. Ramverket ska inte bli en komplett kopia av Spring 
 växer när ett riktigt projekt behöver något som Spring eller Lombok hade gett det:
 
 1. Appen behöver något. Finns det i katalogen nedan använder appen modulen.
-2. Saknas det skriver appen ett behov enligt [`uppdrag/BEHOV-MALL.md`](../uppdrag/BEHOV-MALL.md)
-   och lägger det i `uppdrag/behov/`. Under tiden bygger appen en minimal lösning lokalt, i
-   stilen nedan, så att den inte behöver vänta.
-3. Gauntlet-loopen prövar behovet, bygger modulen och den släpps i en ny version.
+2. Saknas det bygger appen en minimal lösning lokalt, i stilen nedan, så att den inte behöver
+   vänta.
+3. Behovet prövas mot regeln nedan, modulen byggs i Spola och släpps i en ny version.
 4. Appen byter sin lokala lösning mot Spola-modulen.
 
 ## Hör det hemma i Spola?
@@ -119,6 +118,5 @@ curl -fsSL "$base/SHA256SUMS" | sha256sum -c --ignore-missing
 ```
 
 Modulerna används på modulvägen (`javac -p lib`, `java -p lib:out -m app/app.Main`). Se
-`README.md` för ett komplett exempel och mallen [`docs/app-claude.md`](../docs/app-claude.md)
-för `CLAUDE.md` i ditt projekt. Så länge versionen är `0.x` kan API:er ändras mellan
+`README.md` för ett komplett exempel. Så länge versionen är `0.x` kan API:er ändras mellan
 MINOR-versioner.

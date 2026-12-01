@@ -1,7 +1,7 @@
 # Spola
 
 > **Ett hobby- och labbprojekt.** Spola byggs på fritiden av en person och skrivs av AI-agenter
-> (Claude Code) i loopen som beskrivs under [Hur ramverket byggs](#hur-ramverket-byggs).
+> (Claude Code).
 > Version 0.x, inte redo för produktion och utan support. Säkerhetsmodulerna (`spola.security`,
 > `spola.security.web`) är inte granskade av en människa: använd dem inte för att skydda något
 > på riktigt. Spola har ingen koppling till Spring, VMware eller Broadcom (se
@@ -95,17 +95,13 @@ gäller all kod står i [`framework/REGLER.md`](framework/REGLER.md), läget i
 
 ## Hur Spola växer
 
-Spola byggs efter behov, inte mot en komplett kopia av Spring. När ett projekt som använder
-Spola behöver något som Spring eller Lombok har, skrivs ett behov till `uppdrag/behov/` med
-koden projektet vill kunna skriva. Loopen bygger modulen och den släpps i en ny version. Regeln
-för vad som hör hemma i Spola, modulkatalogen och API-mönstren står i
-[`framework/MONSTER.md`](framework/MONSTER.md). Mallen för `CLAUDE.md` i ditt eget projekt finns
-i [`docs/app-claude.md`](docs/app-claude.md).
+Spola byggs efter behov, inte mot en komplett kopia av Spring. En modul byggs när ett projekt
+som använder Spola behöver något som Spring eller Lombok har. Regeln för vad som hör hemma i
+Spola, modulkatalogen och API-mönstren står i [`framework/MONSTER.md`](framework/MONSTER.md).
 
 Klart: bygge, testkörare, konfiguration, util, JSON, HTTP med TLS, web, validering, en
-HTTP-klient och säkerhet med lösenordshashning, sessioner och CSRF-skydd. Idéer som byggs när
-de behövs, till exempel JWT, PostgreSQL och schemaläggning, står i
-[`uppdrag/PLAN.md`](uppdrag/PLAN.md).
+HTTP-klient och säkerhet med lösenordshashning, sessioner och CSRF-skydd. Exempel på sådant som
+byggs först när det behövs är JWT, PostgreSQL och schemaläggning.
 
 ## Versioner och releaser
 
@@ -114,29 +110,17 @@ committar och taggar `v<version>`. När taggen pushas publicerar
 `.github/workflows/release.yml` en GitHub-release med jar-filerna. Så länge versionen är `0.x`
 kan API:er ändras mellan MINOR-versioner.
 
-## Hur ramverket byggs
-
-Spola byggs av en loop med AI-agenter (Claude Code), kallad gauntlet-loopen. En planerare
-väljer nästa uppdrag, en byggare skriver koden, tre oberoende kritiker försöker sänka den och en
-domare väger fynden. Bara rundor där bygget och alla tester går grönt committas. Varje beslut
-finns i git och i körningsloggarna.
+## Repots innehåll
 
 | Katalog | Innehåll |
 | --- | --- |
 | `framework/` | Ramverket |
-| `docs/` | [Säljmaterial](docs/saljmaterial.md), skrivet som en övning, och [mallen för appars `CLAUDE.md`](docs/app-claude.md) |
-| `uppdrag/` | Uppdragen, behoven i `uppdrag/behov/` och idélistan i `PLAN.md` |
-| `gauntlet/` | `LOG.md` med en rad per iteration och körningarna i `runs/` |
-| `scripts/gauntlet.sh` | Den yttre loopen |
+| `docs/` | [Säljmaterial](docs/saljmaterial.md) skrivet som en övning, [säkerhetsgranskningen](docs/granskningar/) och en [genomgång av vad Java 25 redan ger](docs/overflodigt-i-spola.md) |
 | `scripts/release.sh` | Sätter versionen, bygger och taggar en release |
-| `.claude/` | Agenterna och orkestreraren |
-| `.devcontainer/` | Sandlådan som loopen körs i, med brandvägg |
+| `.github/` | Workflowet som publicerar releaser |
 
-Hur loopen körs står i [`CLAUDE.md`](CLAUDE.md).
-
-> **Kör bara loopen i devcontainern.** Den startar Claude Code utan behörighetsfrågor
-> (`--dangerously-skip-permissions`). Det är rimligt bakom containerns brandvägg men inte direkt
-> på din egen dator.
+Koden är skriven av AI-agenter (Claude Code) som byggde, granskade och testade varandras arbete.
+Bara ändringar där bygget och alla tester gick grönt committades.
 
 ## In English
 
@@ -147,9 +131,8 @@ outside the JDK. All wiring is plain Java that you can follow with "Go to defini
 - **Status:** version 0.x, a hobby and lab project. Not for production and no support. The
   security modules have not been reviewed by a human. To report a vulnerability, see
   [`SECURITY.md`](SECURITY.md).
-- **How it is built:** a loop of AI agents (Claude Code). A planner picks the next mission, a
-  builder writes the code, three critics with fresh context try to break it, and a judge weighs
-  their findings. Only rounds where the build and every test pass are committed.
+- **How it was built:** by AI agents (Claude Code) that wrote, reviewed and tested each other's
+  work. Only changes where the build and every test passed were committed.
 - **How it grows:** a module is built when a real project needs something that Spring or Lombok
   would have given it.
 - **Try it:** with JDK 25, `cd framework && java Build.java` compiles every module, checks the
